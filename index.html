@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- =======================
+       Premium AI Agency Landing (Single-File)
+       Author: ChatGPT (GPT-5 Thinking)
+       License: MIT for template scaffolding
+       ======================= -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vertical Systems — Full-stack AI systems for real-world outcomes</title>
+  <meta name="description" content="Vertical Systems builds premium AI systems, full-stack applications, voice assistants, chatbots, and workflow automations that deliver measurable outcomes with security by design."/>
+  <!-- Open Graph / Twitter (gradient data-URI placeholders; safe, inline, no external assets) -->
+  <meta property="og:title" content="Vertical Systems — Full-stack AI systems for real-world outcomes"/>
+  <meta property="og:description" content="AI systems & apps that pay for themselves. Book a strategy call."/>
+  <meta property="og:image" content="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'><defs><linearGradient id='g' x1='0' x2='1'><stop stop-color='%2300E5FF'/><stop offset='1' stop-color='%23FF1E9C'/></linearGradient></defs><rect width='100%' height='100%' fill='url(%23g)'/></svg>">
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Inline SVG favicon (data URL) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop stop-color='%2300E5FF'/%3E%3Cstop offset='1' stop-color='%23FF1E9C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect rx='12' width='64' height='64' fill='%2310111a'/%3E%3Cpath d='M16 42L28 18l8 16 12-8' stroke='url(%23g)' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"/>
+
+  <!-- JSON-LD: Organization + FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {
+        "@type":["Organization","LocalBusiness"],
+        "name":"Vertical Systems",
+        "url":"https://vertical.systems",
+        "email":"hello@vertical.systems",
+        "telephone":"+1-312-555-0199",
+        "address":{"@type":"PostalAddress","streetAddress":"233 S Wacker Dr","addressLocality":"Chicago","addressRegion":"IL","postalCode":"60606","addressCountry":"US"},
+        "sameAs":["https://www.linkedin.com/company/vertical-systems"]
+      },
+      {"@type":"WebSite","url":"https://vertical.systems","name":"Vertical Systems"},
+      {
+        "@type":"FAQPage",
+        "mainEntity":[
+          {"@type":"Question","name":"What outcomes can we expect?","acceptedAnswer":{"@type":"Answer","text":"Common results include 40–60% L1 ticket deflection, 20–35% average handle time reduction, and 20–40% cost reduction in the targeted workflow within 90 days."}},
+          {"@type":"Question","name":"How do you handle privacy and security?","acceptedAnswer":{"@type":"Answer","text":"We apply PII minimization, data retention controls, SOC2-friendly logging, and optional VPC isolation with customer-managed keys."}},
+          {"@type":"Question","name":"What does a typical engagement cost?","acceptedAnswer":{"@type":"Answer","text":"Starter projects begin at $12k, growth programs at $24k+, and enterprise initiatives at $48k+, excluding cloud usage or third-party licenses."}}
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* ==============
+       THEME & TOKENS
+       ============== */
+    :root{
+      --bg-0:#0b0f19;        /* Ink base */
+      --bg-1:#0f172a;        /* Deeper surface */
+      --bg-2:#111827;        /* Panel surface */
+      --text-0:#f9fafb;      /* High contrast text */
+      --text-1:#cbd5e1;      /* Muted text */
+      --stroke:#1f2937;
+      --cyan:#00e5ff;
+      --magenta:#ff1e9c;
+      --accent:linear-gradient(100deg,var(--cyan),var(--magenta));
+      --glass:rgba(255,255,255,.06);
+      --glass-2:rgba(255,255,255,.1);
+      --shadow:0 10px 30px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.25);
+
+      /* spacing / grid */
+      --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px;
+      --space-6:32px; --space-7:48px; --space-8:64px; --space-9:96px; --space-10:128px;
+
+      /* fluid type scale using clamp */
+      --fz-1: clamp(12px, 0.78vw, 14px);
+      --fz-2: clamp(14px, 0.9vw, 16px);
+      --fz-3: clamp(16px, 1.1vw, 18px);
+      --fz-4: clamp(18px, 1.4vw, 22px);
+      --fz-5: clamp(22px, 2.2vw, 32px);
+      --fz-6: clamp(28px, 3.2vw, 44px);
+      --fz-7: clamp(36px, 4.4vw, 60px);
+      --radius:16px; --radius-lg:24px; --radius-sm:10px;
+
+      /* animation / motion */
+      --dur-1:.18s; --dur-2:.26s; --dur-3:.38s;
+      --e-out:cubic-bezier(.16,.84,.44,1);
+      --e-in:cubic-bezier(.51,.03,.64,.28);
+
+      /* layout */
+      --container: 1200px;
+
+      /* header height */
+      --header-h:72px;
+    }
+    /* Darker theme toggle */
+    body.theme-darker{
+      --bg-0:#0a0d16;
+      --bg-1:#0c1222;
+      --bg-2:#0d1428;
+      --glass:rgba(255,255,255,.05);
+      --glass-2:rgba(255,255,255,.08);
+    }
+
+    /* =======
+       GLOBAL
+       ======= */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; background:radial-gradient(1200px 800px at var(--mx,50%) var(--my,30%),rgba(0,229,255,.08),transparent 50%),
+                linear-gradient(180deg, var(--bg-0), var(--bg-1));
+      color:var(--text-0);
+      font:400 var(--fz-3)/1.6 system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+      letter-spacing:.01em;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; height:auto}
+    .container{width:100%; max-width:var(--container); margin:0 auto; padding:0 var(--space-5)}
+    .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:var(--space-5)}
+    .section{padding:var(--space-9) 0}
+    .glass{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+           border:1px solid rgba(255,255,255,.08);
+           box-shadow:var(--shadow); backdrop-filter:saturate(120%) blur(12px)}
+    .pill{border-radius:999px; padding:.35rem .8rem; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04)}
+    .muted{color:var(--text-1)}
+    .divider{height:1px; background:linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent)}
+    .accent-text{background:var(--accent); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .btn{
+      position:relative; display:inline-flex; align-items:center; justify-content:center; gap:.6rem;
+      padding:.9rem 1.2rem; border-radius:12px; border:1px solid rgba(255,255,255,.14);
+      background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+      box-shadow:0 6px 18px rgba(0,0,0,.35); cursor:pointer; transition:transform var(--dur-1) var(--e-out), background var(--dur-1);
+      will-change:transform; overflow:hidden;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn.primary{background:linear-gradient(120deg, rgba(0,229,255,.25), rgba(255,30,156,.25)); border-color:rgba(255,255,255,.24)}
+    .btn .ring{position:absolute; inset:0; background:radial-gradient(240px 120px at var(--bx,50%) var(--by,50%), rgba(255,255,255,.16), transparent 60%); pointer-events:none; transition:opacity var(--dur-2)}
+    .btn:focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50; height:var(--header-h);
+      background:rgba(16,17,26,.45); backdrop-filter: blur(10px) saturate(140%);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; height:100%}
+    .logo{display:flex; align-items:center; gap:.75rem}
+    .logo svg{width:28px; height:28px}
+    .nav-links{display:flex; gap:1.2rem}
+    .nav-links a{opacity:.86}
+    .nav-links a:hover{opacity:1}
+    .theme-toggle{width:44px; height:36px; display:grid; place-items:center; border-radius:10px; border:1px solid rgba(255,255,255,.12)}
+    .progress{position:absolute; left:0; top:0; height:3px; width:0; background:linear-gradient(90deg,var(--cyan),var(--magenta));}
+
+    /* Scroll-to-top FAB with progress ring */
+    #toTop{
+      position:fixed; right:18px; bottom:18px; z-index:40; width:56px; height:56px; border-radius:999px;
+      display:grid; place-items:center; background:var(--glass); border:1px solid rgba(255,255,255,.14);
+      opacity:0; transform:translateY(10px); transition:opacity var(--dur-2), transform var(--dur-2);
+    }
+    #toTop.show{opacity:1; transform:translateY(0)}
+    #toTop svg{width:36px; height:36px}
+
+    /* Hero */
+    .hero{position:relative; min-height:calc(100vh - var(--header-h)); display:grid; place-items:center; overflow:hidden}
+    .hero .grid{align-items:center}
+    .shimmer{
+      background:linear-gradient(90deg, #fff0, #ffffff30, #fff0);
+      background-size: 200% 100%; animation: shimmer 3s var(--e-out) 1;
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    @keyframes shimmer {
+      0%{background-position:200% 0}
+      100%{background-position:-200% 0}
+    }
+    .hero-canvas{position:absolute; inset:0; z-index:0}
+    .hero-right{position:relative; z-index:1; aspect-ratio:1/1; min-height:360px}
+    .ai-map{position:absolute; inset:0}
+    .hero-card{z-index:1}
+    .trustbar{display:flex; gap:var(--space-5); flex-wrap:wrap; opacity:.9}
+    .chip{display:flex; align-items:center; gap:.5rem; padding:.5rem .8rem; border-radius:999px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1)}
+
+    /* Reveal on scroll */
+    .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s var(--e-out), transform .6s var(--e-out)}
+    .reveal.is-visible{opacity:1; transform:none}
+
+    /* Capabilities */
+    .cards{grid-auto-rows:1fr}
+    .card{position:relative; border-radius:var(--radius); padding:var(--space-6); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12); transition:transform var(--dur-2), box-shadow var(--dur-2), border-color var(--dur-2);
+      overflow:hidden; isolation:isolate;
+    }
+    .card:hover{transform:translateY(-6px); box-shadow:0 16px 40px rgba(0,0,0,.45); border-color:rgba(255,255,255,.22)}
+    .card .edge{position:absolute; inset:0; border-radius:inherit; border:1px solid transparent; pointer-events:none}
+    .card:hover .edge{border-color:transparent; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18), 0 0 30px rgba(0,229,255,.25), 0 0 40px rgba(255,30,156,.18)}
+    .card h3{margin:.2rem 0 .6rem 0}
+    .card .icon{width:28px; height:28px}
+    .accordion{margin-top:var(--space-4); display:none}
+    .card.open .accordion{display:block}
+
+    /* Carousel */
+    .carousel{position:relative}
+    .track{display:flex; gap:var(--space-5); overflow:hidden; scroll-behavior:smooth}
+    .case{flex:0 0 calc(33.333% - var(--space-5)*2/3); min-width:280px}
+    .case .kpi{position:absolute; top:10px; right:10px; font-weight:600}
+    .nav-btn{position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:12px; background:var(--glass); border:1px solid rgba(255,255,255,.14); display:grid; place-items:center}
+    .nav-btn.left{left:-6px} .nav-btn.right{right:-6px}
+
+    /* Process timeline */
+    .timeline{display:grid; grid-template-columns:repeat(5,1fr); gap:var(--space-5)}
+    .step{position:relative; padding:var(--space-5); border-radius:var(--radius); background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.12)}
+    .step .connector{position:absolute; top:50%; right:-10px; width:20px; height:2px; background:linear-gradient(90deg,var(--cyan),var(--magenta))}
+    .step:last-child .connector{display:none}
+    .step .more{display:none; margin-top:.5rem}
+    .step.open .more{display:block}
+
+    /* Modal (ROI + Command Palette share base styles) */
+    .modal{position:fixed; inset:0; display:none; place-items:center; background:rgba(0,0,0,.55); z-index:60}
+    .modal.open{display:grid}
+    .modal-card{width:min(680px, 92vw); border-radius:16px; padding:var(--space-6); background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.18)}
+    .modal h3{margin-top:0}
+    .close-x{position:absolute; top:10px; right:12px}
+    .field{display:grid; gap:.35rem; margin-bottom:var(--space-4)}
+    .field input{width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.04); color:var(--text-0)}
+    .result{font-size:var(--fz-5)}
+    .result .num{font-weight:700}
+
+    /* Testimonials */
+    .testi{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-5)}
+    .quote{padding:var(--space-6); border-radius:var(--radius); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.12)}
+    .stars{letter-spacing:2px}
+
+    /* Pricing + FAQ */
+    .plans{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-5)}
+    .plan{padding:var(--space-6); border-radius:var(--radius); border:1px solid rgba(255,255,255,.12); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03))}
+    details{background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.1); padding:10px 12px; border-radius:10px}
+    details+details{margin-top:10px}
+    .faq{display:grid; grid-template-columns:1fr 1fr; gap:var(--space-5)}
+
+    /* CTA band */
+    .cta-band{padding:var(--space-8); border-radius:var(--radius-lg); background:radial-gradient(100% 200% at 0% 0%, rgba(0,229,255,.15), transparent 50%), radial-gradient(100% 200% at 100% 100%, rgba(255,30,156,.15), transparent 50%), linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.18)}
+
+    /* Footer */
+    footer{padding:var(--space-8) 0; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01))}
+    .foot{display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1fr; gap:var(--space-5)}
+    .social{display:flex; gap:.75rem; margin-top:.5rem}
+    .foot a{opacity:.85} .foot a:hover{opacity:1}
+
+    /* Tooltips */
+    .tip{position:relative}
+    .tip:hover .tiptext{opacity:1; transform:translateY(-6px)}
+    .tiptext{position:absolute; bottom:100%; left:0; transform:translateY(-2px); background:rgba(0,0,0,.85); color:#fff; padding:.35rem .6rem; border-radius:8px; white-space:nowrap; opacity:0; transition:all var(--dur-1) var(--e-out); pointer-events:none; font-size:var(--fz-2)}
+
+    /* Responsive */
+    @media (max-width: 1100px){ .timeline{grid-template-columns:1fr 1fr} .testi{grid-template-columns:1fr 1fr} }
+    @media (max-width: 900px){ .plans{grid-template-columns:1fr} .case{flex:0 0 70%} .foot{grid-template-columns:1fr 1fr} .faq{grid-template-columns:1fr} }
+    @media (max-width: 720px){
+      .grid{grid-template-columns:repeat(6,1fr)}
+      .hero .left{grid-column:1/7; order:2}
+      .hero .right{grid-column:1/7; order:1}
+      .case{flex:0 0 86%}
+    }
+
+    /* Reduced motion: dampen or disable */
+    @media (prefers-reduced-motion: reduce){
+      *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important}
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <!-- Header / Nav -->
+  <header role="banner" class="glass">
+    <div class="container nav" aria-label="Main navigation">
+      <div class="logo" aria-label="Vertical Systems">
+        <!-- Inline logo -->
+        <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g1" x1="0" x2="1"><stop stop-color="#00E5FF"/><stop offset="1" stop-color="#FF1E9C"/></linearGradient></defs><rect x="4" y="6" width="56" height="52" rx="12" fill="none" stroke="url(#g1)" stroke-width="2"/><path d="M16 42L28 18l8 16 12-8" stroke="url(#g1)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <strong id="brand">Vertical Systems</strong>
+      </div>
+      <nav class="nav-links" aria-label="Section links">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#outcomes">Outcomes</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div style="display:flex; align-items:center; gap:.6rem">
+        <button class="theme-toggle tip" id="themeToggle" aria-label="Toggle theme"><span class="tiptext">Dark ↔ Darker</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1Zm7.07 3.93a1 1 0 0 1 0 1.41l-.71.7a1 1 0 1 1-1.41-1.41l.7-.7a1 1 0 0 1 1.42 0ZM21 11a1 1 0 1 1 0 2h-1a1 1 0 1 1 0-2h1ZM6.05 5.64a1 1 0 0 1 1.41 0l.7.7A1 1 0 0 1 6.76 7.76l-.7-.7a1 1 0 0 1 0-1.41ZM4 11a1 1 0 0 1 0 2H3a1 1 0 1 1 0-2h1Zm2.05 7.36a1 1 0 0 1 1.41-1.41l.7.7a1 1 0 1 1-1.41 1.41l-.7-.7ZM12 19a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm8.49-3.36a1 1 0 1 1-1.41 1.41l-.7-.7a1 1 0 0 1 1.41-1.41l.7.7Z"/></svg>
+        </button>
+        <button class="btn primary magnetic" onclick="scrollToId('contact')">
+          <span>Book a Strategy Call</span>
+          <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 12h12l-4-4 1.4-1.4L21.8 14l-7.4 7.4L13 20l4-4H5z"/></svg>
+          <span class="ring" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Scroll-to-top FAB -->
+  <button id="toTop" aria-label="Scroll to top" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="gt" x1="0" x2="1"><stop stop-color="#00E5FF"/><stop offset="1" stop-color="#FF1E9C"/></linearGradient></defs>
+      <circle cx="24" cy="24" r="18" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="4"/>
+      <circle id="ring" cx="24" cy="24" r="18" fill="none" stroke="url(#gt)" stroke-width="4" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="113"/>
+      <path d="M24 16l-6 6h4v8h4v-8h4z" fill="currentColor"/>
+    </svg>
+  </button>
+
+  <!-- Canvas BG (node network) -->
+  <canvas id="bg" class="hero-canvas" aria-hidden="true"></canvas>
+
+  <!-- HERO -->
+  <section class="hero section container" id="hero" aria-label="Hero">
+    <div class="grid">
+      <div class="left" style="grid-column:1/7">
+        <div class="pill">New: <span class="accent-text">Voice assistants that actually do work</span></div>
+        <h1 style="font-size:var(--fz-7); line-height:1.1; margin:.6rem 0 1rem 0">
+          <span class="shimmer">Full-stack AI systems</span> for <span class="accent-text">real-world outcomes</span>.
+        </h1>
+        <p class="muted" style="max-width:50ch">
+          We build production-grade <strong>AI systems, apps, chatbots, voice assistants</strong> and <strong>workflow automations</strong> that pay for themselves—backed by security-first engineering and measurable KPIs.
+        </p>
+        <div style="display:flex; gap:.8rem; margin-top:var(--space-5)">
+          <button class="btn primary magnetic" onclick="scrollToId('contact')">
+            <span>Book a Strategy Call</span>
+            <span class="ring" aria-hidden="true"></span>
+          </button>
+          <button class="btn magnetic" onclick="scrollToId('outcomes')">
+            <span>See Case Studies</span>
+            <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3l7 9-7 9-7-9 7-9Zm0 5.3L8.4 12 12 15.7 15.6 12 12 8.3Z"/></svg>
+            <span class="ring" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="trustbar" style="margin-top:var(--space-6)">
+          <!-- Placeholder logo chips -->
+          <span class="chip"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="url(#g1)"/></svg> Acme SaaS</span>
+          <span class="chip"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="url(#g1)"/></svg> Northline Health</span>
+          <span class="chip"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 18L12 6l8 12" fill="none" stroke="url(#g1)" stroke-width="2"/></svg> Finova</span>
+          <span class="chip"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6h12v12H6z" fill="none" stroke="url(#g1)" stroke-width="2"/></svg> Cartico</span>
+        </div>
+      </div>
+
+      <!-- Animated AI systems map -->
+      <div class="right hero-right" style="grid-column:7/13">
+        <svg class="ai-map" viewBox="0 0 600 600" aria-hidden="true">
+          <defs>
+            <radialGradient id="glowC" cx="50%" cy="50%"><stop offset="0%" stop-color="#00E5FF" stop-opacity=".9"/><stop offset="60%" stop-color="#00E5FF" stop-opacity=".05"/><stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/></radialGradient>
+            <radialGradient id="glowM" cx="50%" cy="50%"><stop offset="0%" stop-color="#FF1E9C" stop-opacity=".9"/><stop offset="60%" stop-color="#FF1E9C" stop-opacity=".05"/><stop offset="100%" stop-color="#FF1E9C" stop-opacity="0"/></radialGradient>
+          </defs>
+          <!-- pulsing nodes -->
+          <g id="nodes">
+            <circle cx="120" cy="160" r="6" fill="url(#glowC)"/>
+            <circle cx="280" cy="80"  r="6" fill="url(#glowM)"/>
+            <circle cx="420" cy="160" r="6" fill="url(#glowC)"/>
+            <circle cx="480" cy="300" r="6" fill="url(#glowM)"/>
+            <circle cx="180" cy="360" r="6" fill="url(#glowC)"/>
+            <circle cx="300" cy="500" r="6" fill="url(#glowM)"/>
+          </g>
+          <!-- connectors -->
+          <g stroke="url(#g1)" opacity=".7" stroke-width="1.5">
+            <path d="M120 160 Q 200 100 280 80"/>
+            <path d="M280 80 Q 350 120 420 160"/>
+            <path d="M420 160 Q 460 220 480 300"/>
+            <path d="M420 160 Q 300 240 180 360"/>
+            <path d="M180 360 Q 240 430 300 500"/>
+            <path d="M480 300 Q 390 380 300 500"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider container"></div>
+
+  <!-- WHY US -->
+  <section class="section container reveal" aria-label="Why us">
+    <div class="grid">
+      <div style="grid-column:1/7">
+        <h2 style="font-size:var(--fz-6); margin:0 0 .5rem 0">Why <span class="accent-text" id="brand2">Vertical Systems</span></h2>
+        <p class="muted" style="max-width:60ch">Premium engineering, measurable outcomes, and disciplined delivery. No hype—just systems that ship and stand up to audits.</p>
+      </div>
+      <div style="grid-column:1/5" class="card">
+        <h3>Time-to-value</h3>
+        <p class="muted">Two-week sprints, demo every Friday, and stop/pivot gates to keep spend aligned with ROI.</p>
+      </div>
+      <div style="grid-column:5/9" class="card">
+        <h3>Security posture</h3>
+        <p class="muted">PII minimization, retention controls, SOC2-friendly logs, optional VPC isolation, and customer-managed keys.</p>
+      </div>
+      <div style="grid-column:9/13" class="card">
+        <h3>Measured outcomes</h3>
+        <p class="muted">40–60% L1 deflection, 20–35% AHT reduction, and 20–40% cost reduction in target workflows are common.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section id="capabilities" class="section container reveal" aria-label="Capabilities">
+    <h2 style="font-size:var(--fz-6); margin-top:0">Capabilities</h2>
+    <div class="grid cards">
+      <!-- Card template (x6) -->
+      <article class="card tip" data-acc="acc1" style="grid-column:1/5">
+        <span class="tiptext">Click “See details”</span>
+        <div style="display:flex; align-items:center; gap:.8rem">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16" stroke="url(#g1)" stroke-width="2" fill="none"/></svg>
+          <h3>AI Systems</h3>
+        </div>
+        <p class="muted">Routing, summarization, forecasting, classification—with guardrails and monitoring.</p>
+        <button class="btn magnetic" onclick="toggleAcc('acc1')">See details <span class="ring"></span></button>
+        <div class="edge"></div>
+        <div id="acc1" class="accordion">
+          <ul class="muted">
+            <li>Data contracts & drift alerts</li>
+            <li>Human-in-the-loop approvals</li>
+            <li>Rollback & audit logs</li>
+          </ul>
+          <!-- micro-diagram -->
+          <svg viewBox="0 0 220 64" aria-hidden="true"><path d="M10 54 Q 40 10 70 42 T 130 30 T 210 18" fill="none" stroke="url(#g1)" stroke-width="2"/></svg>
+        </div>
+      </article>
+
+      <article class="card" data-acc="acc2" style="grid-column:5/9">
+        <div style="display:flex; align-items:center; gap:.8rem">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2" stroke="url(#g1)" fill="none" stroke-width="2"/></svg>
+          <h3>Full-stack AI Applications</h3>
+        </div>
+        <p class="muted">Next.js tools, secure portals, and AI features (search, triage, document automation).</p>
+        <button class="btn magnetic" onclick="toggleAcc('acc2')">See details <span class="ring"></span></button>
+        <div class="edge"></div>
+        <div id="acc2" class="accordion">
+          <ul class="muted"><li>RBAC + audit trails</li><li>Observability built-in</li><li>Privacy by design</li></ul>
+          <svg viewBox="0 0 220 64" aria-hidden="true"><g fill="none" stroke="url(#g1)"><rect x="12" y="12" width="40" height="20" rx="4"/><rect x="66" y="18" width="40" height="28" rx="4"/><rect x="120" y="8" width="40" height="24" rx="4"/><rect x="174" y="20" width="34" height="18" rx="4"/></g></svg>
+        </div>
+      </article>
+
+      <article class="card" data-acc="acc3" style="grid-column:9/13">
+        <div style="display:flex; align-items:center; gap:.8rem">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3" stroke="url(#g1)" fill="none" stroke-width="2"/><path d="M12 8h8M8 12v8" stroke="url(#g1)" stroke-width="2" fill="none"/></svg>
+          <h3>AI Voice Assistants</h3>
+        </div>
+        <p class="muted">Realtime assistants for bookings, intake, updates—integrated with telephony and CRMs.</p>
+        <button class="btn magnetic" onclick="toggleAcc('acc3')">See details <span class="ring"></span></button>
+        <div class="edge"></div>
+        <div id="acc3" class="accordion">
+          <ul class="muted"><li>Interruptions & confirmations</li><li>Fallback to human</li><li>Consent & redaction</li></ul>
+          <svg viewBox="0 0 220 64" aria-hidden="true"><path d="M10 44h60a12 12 0 0 0 0-24H10" fill="none" stroke="url(#g1)" stroke-width="2"/></svg>
+        </div>
+      </article>
+
+      <article class="card" data-acc="acc4" style="grid-column:1/5">
+        <div style="display:flex; align-items:center; gap:.8rem">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M6 12h12M8 17h8" stroke="url(#g1)" stroke-width="2" fill="none"/></svg>
+          <h3>Chatbots</h3>
+        </div>
+        <p class="muted">Domain-tuned chat that resolves tasks with citations, forms, and escalation.</p>
+        <button class="btn magnetic" onclick="toggleAcc('acc4')">See details <span class="ring"></span></button>
+        <div class="edge"></div>
+        <div id="acc4" class="accordion">
+          <ul class="muted"><li>Retrieval with sources</li><li>Function calling</li><li>Analytics & feedback</li></ul>
+          <svg viewBox="0 0 220 64" aria-hidden="true"><g fill="none" stroke="url(#g1)"><circle cx="40" cy="32" r="14"/><circle cx="110" cy="32" r="14"/><circle cx="180" cy="32" r="14"/><path d="M54 32h42M124 32h42"/></g></svg>
+        </div>
+      </article>
+
+      <article class="card" data-acc="acc5" style="grid-column:5/9">
+        <div style="display:flex; align-items:center; gap:.8rem">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M5 12h14M7 18h10" stroke="url(#g1)" stroke-width="2" fill="none"/></svg>
+          <h3>Workflow Automations</h3>
+        </div>
+        <p class="muted">Cross-tool orchestrations with approvals, retries, and audit trails.</p>
+        <button class="btn magnetic" onclick="toggleAcc('acc5')">See details <span class="ring"></span></button>
+        <div class="edge"></div>
+        <div id="acc5" class="accordion">
+          <ul class="muted"><li>Queues & backoff</li><li>Temporal/Airflow patterns</li><li>Observability & alerts</li></ul>
+          <svg viewBox="0 0 220 64" aria-hidden="true"><path d="M20 32h180M110 32v-18M110 32v18" stroke="url(#g1)" stroke-width="2" fill="none"/></svg>
+        </div>
+      </article>
+
+      <article class="card" data-acc="acc6" style="grid-column:9/13">
+        <div style="display:flex; align-items:center; gap:.8rem">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 6-9 6-9-6 9-6Zm0 12l9 6-9 6-9-6 9-6Z" stroke="url(#g1)" fill="none" stroke-width="1.5"/></svg>
+          <h3>Consulting & Training</h3>
+        </div>
+        <p class="muted">Strategy, governance, vendor review, roadmap, and team enablement.</p>
+        <button class="btn magnetic" onclick="toggleAcc('acc6')">See details <span class="ring"></span></button>
+        <div class="edge"></div>
+        <div id="acc6" class="accordion">
+          <ul class="muted"><li>Roadmaps & KPIs</li><li>Security reviews</li><li>Hands-on workshops</li></ul>
+          <svg viewBox="0 0 220 64" aria-hidden="true"><path d="M12 52L60 12l30 24 30-20 38 36" fill="none" stroke="url(#g1)" stroke-width="2"/></svg>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- OUTCOMES / CASE STUDIES (Carousel) -->
+  <section id="outcomes" class="section container reveal" aria-label="Case studies and outcomes">
+    <div style="display:flex; align-items:baseline; justify-content:space-between">
+      <h2 style="font-size:var(--fz-6); margin:0">Outcomes</h2>
+      <button class="btn magnetic" onclick="openModal('roiModal')">Estimate ROI <span class="ring"></span></button>
+    </div>
+    <div class="carousel" style="margin-top:var(--space-5)">
+      <button class="nav-btn left" aria-label="Previous" onclick="carouselPrev()">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15.4 4.6 13.99 3.2 5.2 12l8.8 8.8 1.4-1.4L8 12z"/></svg>
+      </button>
+      <div class="track" id="track" tabindex="0" aria-roledescription="carousel" aria-label="Case studies">
+        <!-- cases -->
+        <article class="case card" role="group" aria-label="Cartico e-commerce support">
+          <span class="pill kpi">↓ 51% L1 tickets</span>
+          <h3>Cartico — Chat that resolved, not just answered</h3>
+          <ul class="muted">
+            <li>Problem: 18k monthly tickets; deflection stuck at 12%</li>
+            <li>Solution: Retrieval chat + order lookup + returns</li>
+            <li>Result: AHT −29%, CSAT 4.1 → 4.6 in 60 days</li>
+          </ul>
+        </article>
+        <article class="case card" role="group" aria-label="Northline Health voice intake">
+          <span class="pill kpi">↑ 38% phone containment</span>
+          <h3>Northline Health — Voice intake & routing</h3>
+          <ul class="muted">
+            <li>Problem: Long hold times & after-hours gaps</li>
+            <li>Solution: HIPAA-aligned voice agent + transfer</li>
+            <li>Result: Wait −41%, overtime −22%</li>
+          </ul>
+        </article>
+        <article class="case card" role="group" aria-label="Finova forecasting">
+          <span class="pill kpi">↓ 32% forecast error</span>
+          <h3>Finova — Inventory & cash forecasting</h3>
+          <ul class="muted">
+            <li>Problem: Volatile demand; cash tied up</li>
+            <li>Solution: Feature pipelines + ensemble + dashboard</li>
+            <li>Result: +0.8 turns; $1.2M freed</li>
+          </ul>
+        </article>
+        <article class="case card" role="group" aria-label="ApexCloud onboarding">
+          <span class="pill kpi">↓ 35% time-to-onboard</span>
+          <h3>ApexCloud — AI onboarding copilot</h3>
+          <ul class="muted">
+            <li>Problem: Manual setup; scattered docs</li>
+            <li>Solution: Guided flows + retrieval + checks</li>
+            <li>Result: Activation +18 pts; churn −2.3 pts</li>
+          </ul>
+        </article>
+      </div>
+      <button class="nav-btn right" aria-label="Next" onclick="carouselNext()">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8.6 19.4 10.01 20.8 18.8 12 10 3.2 8.6 4.6 16 12z"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="section container reveal" aria-label="Process">
+    <h2 style="font-size:var(--fz-6); margin:0 0 var(--space-5) 0">Process</h2>
+    <div class="timeline">
+      <!-- 5 steps -->
+      <div class="step" onclick="toggleStep(this)">
+        <div style="display:flex; align-items:center; gap:.6rem">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12h16M4 18h10M4 6h16" stroke="url(#g1)" fill="none" stroke-width="2"/></svg>
+          <strong>Discover</strong>
+        </div>
+        <p class="muted">KPI targets, data audit, risk register</p>
+        <div class="more muted">We align on success metrics, data availability, and constraints. The output is a short plan with acceptance tests.</div>
+        <span class="connector"></span>
+      </div>
+      <div class="step" onclick="toggleStep(this)">
+        <div style="display:flex; align-items:center; gap:.6rem">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 19V5l14 7-14 7z" stroke="url(#g1)" fill="none" stroke-width="2"/></svg>
+          <strong>Design</strong>
+        </div>
+        <p class="muted">Flow maps, guardrails, acceptance tests</p>
+        <div class="more muted">We finalize flows, edge cases, and control points; security and privacy are designed in—not bolted on.</div>
+        <span class="connector"></span>
+      </div>
+      <div class="step" onclick="toggleStep(this)">
+        <div style="display:flex; align-items:center; gap:.6rem">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 7h18M6 12h12M8 17h8" stroke="url(#g1)" fill="none" stroke-width="2"/></svg>
+          <strong>Build</strong>
+        </div>
+        <p class="muted">Integration, staging, pilot</p>
+        <div class="more muted">Two-week sprints, weekly demos, and stop/pivot gates. Telemetry is wired from day one.</div>
+        <span class="connector"></span>
+      </div>
+      <div class="step" onclick="toggleStep(this)">
+        <div style="display:flex; align-items:center; gap:.6rem">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12h6l2-3 2 6 2-3h4" stroke="url(#g1)" fill="none" stroke-width="2"/></svg>
+          <strong>Deploy</strong>
+        </div>
+        <p class="muted">Rollout, training, runbooks</p>
+        <div class="more muted">We roll out safely with approvals and backouts, and we train your teams for ownership.</div>
+        <span class="connector"></span>
+      </div>
+      <div class="step" onclick="toggleStep(this)">
+        <div style="display:flex; align-items:center; gap:.6rem">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 12a6 6 0 1 0 12 0A6 6 0 0 0 6 12Z" stroke="url(#g1)" fill="none" stroke-width="2"/></svg>
+          <strong>Iterate</strong>
+        </div>
+        <p class="muted">Monitor, improve, expand</p>
+        <div class="more muted">We watch KPIs and model health; expansion happens only when the first workflow proves ROI.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section container reveal" aria-label="Testimonials">
+    <h2 style="font-size:var(--fz-6); margin:0 0 var(--space-5) 0">What clients say</h2>
+    <div class="testi">
+      <blockquote class="quote">
+        <div class="stars">★★★★★</div>
+        “Ticket backlog stabilized and CSAT rose from 4.1→4.6 in two months. The weekly demos kept us aligned and confident.”
+        <footer class="muted" style="margin-top:.6rem">VP Support, Cartico</footer>
+        <svg viewBox="0 0 200 12" width="100%" height="12" aria-hidden="true"><path d="M2 10 Q60 2 100 8 T198 6" stroke="url(#g1)" fill="none"/></svg>
+      </blockquote>
+      <blockquote class="quote">
+        <div class="stars">★★★★★</div>
+        “Forecast reliability changed our planning cadence. Freed $1.2M in working capital without hurting fill rate.”
+        <footer class="muted" style="margin-top:.6rem">COO, Finova</footer>
+        <svg viewBox="0 0 200 12" width="100%" height="12" aria-hidden="true"><path d="M2 6 Q60 10 100 2 T198 6" stroke="url(#g1)" fill="none"/></svg>
+      </blockquote>
+      <blockquote class="quote">
+        <div class="stars">★★★★★</div>
+        “The voice agent handles routine calls with accurate verification and handoff. Staff overtime dropped 22%.”
+        <footer class="muted" style="margin-top:.6rem">Director Ops, Northline Health</footer>
+        <svg viewBox="0 0 200 12" width="100%" height="12" aria-hidden="true"><path d="M2 8 Q60 4 100 10 T198 4" stroke="url(#g1)" fill="none"/></svg>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- PRICING + FAQ -->
+  <section id="pricing" class="section container reveal" aria-label="Pricing & FAQ">
+    <h2 style="font-size:var(--fz-6); margin:0 0 var(--space-5) 0">Pricing & Engagement</h2>
+    <div style="margin-bottom:var(--space-4); display:flex; gap:.6rem; align-items:center">
+      <span class="muted">Choose a plan</span>
+      <button class="btn magnetic" onclick="selectPlan('starter')">Starter</button>
+      <button class="btn magnetic" onclick="selectPlan('growth')">Growth</button>
+      <button class="btn magnetic" onclick="selectPlan('enterprise')">Enterprise</button>
+    </div>
+    <div class="plans">
+      <div class="plan" id="p-starter" aria-live="polite">
+        <h3>Starter — from $12k</h3>
+        <p class="muted">1 workflow or feature; 2-week sprint; basic telemetry; docs & handover.</p>
+        <details open><summary>What’s included</summary>
+          <ul class="muted"><li>Discovery & acceptance tests</li><li>Implementation & pilot</li><li>Runbook + training</li></ul>
+        </details>
+      </div>
+      <div class="plan" id="p-growth">
+        <h3>Growth — from $24k</h3>
+        <p class="muted">2–3 workflows; staging + pilot; dashboards; enablement session.</p>
+        <details open><summary>What’s included</summary>
+          <ul class="muted"><li>Weekly demos & gates</li><li>Observability & alerts</li><li>Security & privacy review</li></ul>
+        </details>
+      </div>
+      <div class="plan" id="p-enterprise">
+        <h3>Enterprise — from $48k</h3>
+        <p class="muted">Multi-workflow program; SSO, VPC, DLP; runbooks; training; A/B guardrails.</p>
+        <details open><summary>What’s included</summary>
+          <ul class="muted"><li>Program management</li><li>Compliance alignment</li><li>Extended support</li></ul>
+        </details>
+      </div>
+    </div>
+
+    <h3 style="margin-top:var(--space-7)">FAQ</h3>
+    <div class="faq">
+      <details open><summary>What outcomes can we expect?</summary><p class="muted">Typical results: 40–60% L1 deflection, 20–35% AHT reduction, and 20–40% cost reduction in target workflows within 90 days.</p></details>
+      <details><summary>How do you handle privacy and security?</summary><p class="muted">PII minimization, retention controls, SOC2-friendly logs, optional VPC isolation, and customer-managed keys.</p></details>
+      <details><summary>Can you work in our VPC or on-prem?</summary><p class="muted">Yes—containerized services support VPC and on-prem deployments.</p></details>
+      <details><summary>Do you hand over code?</summary><p class="muted">Always. Clear docs, training, and ownership by your team.</p></details>
+      <details><summary>What’s the payment schedule?</summary><p class="muted">Aligned to sprint gates; start, mid-point, and handover milestones.</p></details>
+      <details><summary>What about ongoing support?</summary><p class="muted">Optional retainers for monitoring, improvements, and new workflows.</p></details>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="section container reveal">
+    <div class="cta-band">
+      <div class="grid" style="align-items:center">
+        <div style="grid-column:1/9">
+          <h2 style="margin:0 0 .6rem 0; font-size:var(--fz-6)">Ready to ship outcomes, not demos?</h2>
+          <p class="muted" style="max-width:60ch">Get a scoped plan with price and timeline in a 30-minute strategy call. Or grab a one-pager to share internally.</p>
+        </div>
+        <div style="grid-column:9/13; display:flex; gap:.8rem; justify-content:flex-end">
+          <button class="btn primary magnetic" onclick="scrollToId('contact')">Book Call <span class="ring"></span></button>
+          <button class="btn magnetic" onclick="alert('One-pager download placeholder (no external files).')">Download One-Pager <span class="ring"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section container reveal" aria-label="Contact">
+    <div class="grid">
+      <div class="card" style="grid-column:1/7">
+        <h2 style="margin-top:0">Book a Strategy Call</h2>
+        <p class="muted">Tell us your KPI, timeline, and constraints. We’ll share a scope, fixed price range, and start date.</p>
+        <form onsubmit="event.preventDefault(); alert('Thanks! We will reach out shortly. (No backend in this demo)');">
+          <div class="field"><label for="name">Name</label><input id="name" required placeholder="Your name"/></div>
+          <div class="field"><label for="email">Email</label><input id="email" type="email" required placeholder="you@company.com"/></div>
+          <div class="field"><label for="need">What do you need?</label><input id="need" required placeholder="e.g., Support chatbot with returns workflow"/></div>
+          <button class="btn primary magnetic" type="submit">Send <span class="ring"></span></button>
+        </form>
+      </div>
+      <div class="card" style="grid-column:7/13">
+        <h3>Company</h3>
+        <p class="muted" id="brand3">Vertical Systems</p>
+        <p class="muted">233 S Wacker Dr, Chicago, IL</p>
+        <p class="muted"><a href="mailto:hello@vertical.systems">hello@vertical.systems</a> • +1 (312) 555-0199</p>
+        <div class="social">
+          <!-- Inline social icons -->
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM4 8h4v13H4zm6 0h4v2a4 4 0 0 1 3-2c3 0 4 2 4 6v7h-4v-6c0-2-1-3-2.5-3S12 13 12 15v6H8z"/></svg></a>
+          <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 .5A12 12 0 0 0 0 12.7c0 5.4 3.4 10 8.2 11.6.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.5-1.8-1.5-1.8-1.2-.8.1-.8.1-.8 1.3.1 2 .9 2 .9 1.2 2.1 3.2 1.5 4 .9.1-.9.5-1.5.9-1.8-2.7-.3-5.6-1.4-5.6-6.3 0-1.4.5-2.5 1.2-3.4-.1-.3-.5-1.7.1-3.6 0 0 1-.3 3.4 1.3a11.5 11.5 0 0 1 6.2 0c2.3-1.6 3.3-1.3 3.3-1.3.6 1.9.2 3.3.1 3.6.8.9 1.2 2 1.2 3.4 0 4.9-2.9 6-5.6 6.3.5.4 1 .1 1.8 1.7v2.6c0 .3.2.8.8.6A12.2 12.2 0 0 0 24 12.7 12 12 0 0 0 12 .5z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="container foot">
+      <div>
+        <div class="logo" aria-label="Vertical Systems">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g2" x1="0" x2="1"><stop stop-color="#00E5FF"/><stop offset="1" stop-color="#FF1E9C"/></linearGradient></defs><rect x="4" y="6" width="56" height="52" rx="12" fill="none" stroke="url(#g2)" stroke-width="2"/><path d="M16 42L28 18l8 16 12-8" stroke="url(#g2)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <strong>Vertical Systems</strong>
+        </div>
+        <p class="muted" style="max-width:40ch">AI systems & applications engineered for measurable outcomes.</p>
+      </div>
+      <div>
+        <strong>Company</strong>
+        <ul class="muted" style="list-style:none; padding:0; margin:.6rem 0 0 0">
+          <li><a href="#process">Process</a></li>
+          <li><a href="#outcomes">Case Studies</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Services</strong>
+        <ul class="muted" style="list-style:none; padding:0; margin:.6rem 0 0 0">
+          <li><a href="#capabilities">AI Systems</a></li>
+          <li><a href="#capabilities">Apps & Chatbots</a></li>
+          <li><a href="#capabilities">Voice & Automations</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Resources</strong>
+        <ul class="muted" style="list-style:none; padding:0; margin:.6rem 0 0 0">
+          <li><button class="btn" onclick="openModal('roiModal')">ROI Estimator</button></li>
+          <li><a href="#" onclick="alert('Playbook placeholder')">AI Ops Playbook</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Legal</strong>
+        <ul class="muted" style="list-style:none; padding:0; margin:.6rem 0 0 0">
+          <li><a href="#" onclick="alert('Privacy placeholder')">Privacy</a></li>
+          <li><a href="#" onclick="alert('Terms placeholder')">Terms</a></li>
+          <li><a href="#" onclick="alert('DPA placeholder')">DPA</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" style="margin-top:var(--space-5); display:flex; justify-content:space-between; align-items:center">
+      <small class="muted">© <span id="year"></span> Vertical Systems. All rights reserved.</small>
+      <button class="pill" onclick="openModal('cmdPalette')" aria-label="Open command palette">⌘/Ctrl + K</button>
+    </div>
+  </footer>
+
+  <!-- ROI MODAL -->
+  <div id="roiModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="roiTitle">
+    <div class="modal-card glass" role="document">
+      <button class="btn close-x" onclick="closeModal('roiModal')" aria-label="Close">✕</button>
+      <h3 id="roiTitle">Mini ROI Estimator</h3>
+      <p class="muted">Estimate potential monthly savings. (Adjust the assumptions in the Customization Guide.)</p>
+      <div class="grid">
+        <div class="field" style="grid-column:1/5"><label>Monthly ticket/interaction volume</label><input id="roiVol" type="number" min="0" value="18000"/></div>
+        <div class="field" style="grid-column:5/9"><label>Avg handle time (minutes)</label><input id="roiAht" type="number" min="0" step=".1" value="6"/></div>
+        <div class="field" style="grid-column:9/13"><label>Fully loaded hourly cost ($)</label><input id="roiRate" type="number" min="0" step="1" value="28"/></div>
+      </div>
+      <button class="btn primary magnetic" onclick="estimateROI()">Estimate <span class="ring"></span></button>
+      <div class="result" style="margin-top:var(--space-5)">Potential monthly savings: <span id="roiOut" class="num">$0</span></div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE -->
+  <div id="cmdPalette" class="modal" role="dialog" aria-modal="true" aria-labelledby="cmdTitle">
+    <div class="modal-card glass">
+      <button class="btn close-x" onclick="closeModal('cmdPalette')" aria-label="Close">✕</button>
+      <h3 id="cmdTitle">Jump to…</h3>
+      <div class="field"><input id="cmdInput" placeholder="Type a section (Capabilities, Outcomes, Process, Pricing, Contact)"/></div>
+      <ul id="cmdList" style="list-style:none; padding:0; margin:0">
+        <li><button class="btn" onclick="jump('hero')">Hero</button></li>
+        <li><button class="btn" onclick="jump('capabilities')">Capabilities</button></li>
+        <li><button class="btn" onclick="jump('outcomes')">Outcomes</button></li>
+        <li><button class="btn" onclick="jump('process')">Process</button></li>
+        <li><button class="btn" onclick="jump('pricing')">Pricing</button></li>
+        <li><button class="btn" onclick="jump('contact')">Contact</button></li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    /* ============================
+       CONFIG (brand & behavior)
+       ============================ */
+    const CONFIG = {
+      AGENCY_NAME: "Vertical Systems",                   // ← change here
+      TAGLINE: "Full-stack AI systems for real-world outcomes",
+      COLORS: { cyan:"#00E5FF", magenta:"#FF1E9C" },
+      ROI: { DEFLECTION: 0.5, AHT_REDUCTION: 0.3 },      // 50% L1 deflection; 30% AHT reduction
+      MOTION_CAP_FPS: 28                                  // BG canvas frame cap
+    };
+
+    /* Motion toggle based on user preference */
+    const PREFERS_REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ALLOW_ANIM = !PREFERS_REDUCED;
+
+    /* Utility: smooth scroll to id */
+    function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'}); }
+    function jump(id){ closeModal('cmdPalette'); scrollToId(id); }
+
+    /* Brand binding */
+    (function brandInit(){
+      const name = CONFIG.AGENCY_NAME;
+      ["brand","brand2","brand3"].forEach(id=>{ const el = document.getElementById(id); if(el) el.textContent = name; });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+
+    /* Theme toggle */
+    document.getElementById("themeToggle").addEventListener("click", ()=> document.body.classList.toggle("theme-darker"));
+
+    /* Cursor glow: track position to move ra*
